@@ -1,69 +1,67 @@
-# React + TypeScript + Vite
+# 极简 Todo 应用
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+本项目是一个使用 **React 19**、**TypeScript** 和 **Vite** 构建的极简 Todo 应用示例，包含基本的添加、切换完成状态功能。
 
-Currently, two official plugins are available:
+## 目录结构
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+├── public/
+├── src/
+│   ├── App.tsx           # 应用主入口，包含 Todo 逻辑
+│   ├── App.css           # 应用样式
+│   ├── main.tsx          # React 挂载入口
+│   ├── components/
+│   │   ├── TodoInput.tsx # 输入新任务组件
+│   │   ├── TodoList.tsx  # 任务列表组件
+│   │   └── TodoItem.tsx  # 单个任务项组件
+│   └── ...
+├── index.html
+├── package.json
+└── ...
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 启动方式
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. 安装依赖
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```sh
+   npm install
+   ```
+
+2. 启动开发服务器
+
+   ```sh
+   npm run dev
+   ```
+
+3. 访问 [http://localhost:5173](http://localhost:5173) 查看效果
+
+## 构建生产包
+
+```sh
+npm run build
 ```
+
+## 主要依赖
+
+- react@19
+- react-dom@19
+- typescript
+- vite
+
+## 代码亮点
+
+- 使用函数组件和 hooks（useState）
+- 组件拆分清晰，易于维护
+- 支持任务添加与完成状态切换
+
+## 相关文件
+
+- 应用入口：[src/App.tsx](src/App.tsx)
+- 输入组件：[src/components/TodoInput.tsx](src/components/TodoInput.tsx)
+- 列表组件：[src/components/TodoList.tsx](src/components/TodoList.tsx)
+- 单项组件：[src/components/TodoItem.tsx](src/components/TodoItem.tsx)
+
+---
+
+> 本项目为 React + TypeScript + Vite 极简模板，适合初学者快速
